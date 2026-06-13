@@ -56,7 +56,7 @@ export default function Gallery() {
       ref={sectionRef}
       className="relative bg-brand-bg -mx-6 md:-mx-12 lg:mx-[-50px] px-6 md:px-12 lg:px-[50px] overflow-hidden z-10 select-none"
       style={{
-        height: isMounted && isDesktop ? `${1000 * scale}px` : "auto",
+        height: isMounted && isDesktop ? `${1120 * scale}px` : "auto",
       }}
     >
       {/* ========================================================================= */}
@@ -64,15 +64,15 @@ export default function Gallery() {
       {/* ========================================================================= */}
       <div
         className={cn(
-          "hidden lg:flex justify-center w-[calc(100%+100px)] lg:mx-[-50px] overflow-hidden relative h-[1000px] transition-all duration-1200 cubic-bezier(0.16, 1, 0.3, 1)",
+          "hidden lg:flex justify-center w-[calc(100%+100px)] lg:mx-[-50px] overflow-hidden relative h-[1120px] transition-all duration-1200 cubic-bezier(0.16, 1, 0.3, 1)",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
         )}
         style={{
-          height: `${1000 * scale}px`,
+          height: `${1120 * scale}px`,
         }}
       >
         <div
-          className="w-[1728px] h-[1000px] relative shrink-0"
+          className="w-[1728px] h-[1120px] relative shrink-0"
           style={{
             transform: `scale(${scale})`,
             transformOrigin: "top center",
@@ -136,7 +136,7 @@ export default function Gallery() {
       {/* ========================================================================= */}
       <div
         className={cn(
-          "lg:hidden flex flex-col gap-8 py-16 transition-all duration-1000 ease-out",
+          "lg:hidden flex flex-col gap-8 pt-16 pb-28 transition-all duration-1000 ease-out",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         )}
       >
