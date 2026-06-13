@@ -1,0 +1,27 @@
+Ringkasan Percakapan: Implementasi Landing Page "Bali Beauty"
+
+1. Pembuatan Panduan Implementasi (issue.md):
+   - Membuat file issue.md berdasarkan frame Figma Node 12:950 yang memuat pedoman implementasi Mobile First Design.
+
+2. Implementasi Seksi "About Us":
+   - Menggunakan Figma MCP tool untuk mengekstrak kode (design context) dan screenshot dari Node 12:950.
+   - Mengunduh aset visual (gambar interior salon kecil dan besar, serta vektor background gelombang) dari local server Figma ke dalam direktori public.
+   - Membuat komponen `AboutUs.tsx` yang responsif di perangkat mobile dan memiliki skalabilitas 1:1 pixel-perfect di desktop (sama seperti Hero).
+   - Merender komponen `AboutUs` di halaman utama (`index.tsx`).
+   - Melakukan kompilasi build (`npm run build`) tanpa error, lalu memverifikasi layout visual secara riil menggunakan browser subagent.
+   - Memperbarui dokumentasi di `walkthrough.md` dengan detail implementasi dan bukti screenshot.
+
+3. Penambahan Animasi Scroll Berbasis Intersecting (IntersectionObserver):
+   - Pengguna meminta agar animasi masuk (entrance animations) berjalan hanya saat halaman digulir ke bawah menuju masing-masing komponen.
+   - Memodifikasi komponen `AboutUs.tsx` dengan API `IntersectionObserver` bawaan browser untuk memicu kelas `animate-fade-in` dan `animate-rise-in` secara dinamis saat bagian komponen masuk minimal 15% ke dalam viewport.
+   - Memverifikasi ulang fungsionalitas animasi saat di-scroll melalui browser subagent dan memperbarui bukti visual di `walkthrough.md`.
+
+4. Perbaikan Celah Hitam (Black Gap) di Layar Atas Mobile:
+   - Pengguna melaporkan munculnya area latar belakang hitam di bagian paling atas halaman pada tampilan mobile.
+   - Mengidentifikasi bahwa komponen header mobile mengambil ruang (flow document layout normal) sehingga mendorong seksi Hero ke bawah dan mengekspos warna dasar gelap pada body.
+   - Memperbaiki `Header.tsx` dengan memberikan styling absolut (`absolute top-0 left-0 right-0 z-50`) pada kontainer header mobile agar melayang (floating overlay) di atas background Hero.
+   - Memverifikasi perbaikan ini melalui browser subagent di mana background interior Hero kini memenuhi layar atas pada mobile tanpa celah hitam.
+
+5. Dokumentasi dan Cleanup Akhir:
+   - Pengguna merapikan secara mandiri beberapa class utilitas di `AboutUs.tsx` (misal: mengganti arbitrary color `text-[#1a191d]` menjadi alias tema `text-brand-dark` dan penulisan arbitrary variant `aspect-[214/199]` menjadi `aspect-214/199` sesuai Tailwind CSS v4).
+   - Merangkum seluruh tahapan, hasil build, verifikasi UI, serta problem solving yang terjadi ke dalam file `summary.txt` ini.
