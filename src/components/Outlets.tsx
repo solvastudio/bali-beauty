@@ -78,7 +78,7 @@ export default function Outlets() {
           Visit Our Outlets
         </p>
         <div className="text-3xl sm:text-4xl lg:text-[40px] text-[#090909] tracking-tight leading-tight capitalize">
-          <p className="font-sans font-bold m-0">
+          <p className="font-sans font-medium m-0">
             Mulai Perjalanan Rambut Terbaikmu
           </p>
           <p className="font-accent italic font-medium text-[#524950] m-0">

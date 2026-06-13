@@ -229,11 +229,11 @@ export default function Footer() {
         <div className="flex flex-col gap-10">
           {/* Logo & Follow Us Group */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-8 border-b border-black/10 pb-8">
-            <div className="w-[200px] shrink-0">
+            <div className="w-full shrink-0 flex justify-center">
               <img
                 src="/footer/logo-footer.png"
                 alt="Bali Beauty Salon Logo"
-                className="w-full h-auto object-contain"
+                className="w-64 h-64 object-contain"
               />
             </div>
             

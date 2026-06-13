@@ -109,10 +109,10 @@ export default function Hero() {
       {/* ========================================================================= */}
       {/* MOBILE & TABLET VIEWPORTS (< lg) - Responsive Fluid Layout */}
       {/* ========================================================================= */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl h-full flex-col justify-between pt-[12dvh] pb-[4dvh] md:pt-[15dvh] md:pb-[6dvh] lg:hidden select-none">
+      <div className="relative z-10 mx-auto flex justify-between! w-full max-w-7xl h-full flex-col pt-[12dvh] pb-[4dvh] md:pt-[15dvh] md:pb-[6dvh] lg:hidden select-none">
         {/* Categories Bar */}
         <div className="w-full border-b border-brand-bg/20 pb-2 md:pb-4 animate-fade-in anim-delay-300">
-          <div className="flex gap-6 overflow-x-auto whitespace-nowrap scrollbar-none py-1 md:py-2 text-[#f0e5e1] font-sans font-medium text-base sm:text-lg md:text-xl md:justify-between">
+          <div className="flex justify-between gap-6 overflow-x-auto whitespace-nowrap scrollbar-none py-5 md:py-2 text-[#f0e5e1] font-sans font-medium text-base sm:text-lg md:text-xl md:justify-between">
             {categories.map((cat) => (
               <span
                 key={cat}

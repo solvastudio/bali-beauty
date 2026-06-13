@@ -130,7 +130,7 @@ export default function Services() {
           Our Services
         </p>
         <div className="text-3xl sm:text-4xl lg:text-[40px] text-brand-dark tracking-tight leading-tight capitalize">
-          <span className="font-sans font-bold block sm:inline">Perawatan Profesional untuk </span>
+          <span className="font-sans font-medium block sm:inline">Perawatan Profesional untuk </span>
           <span className="font-accent italic font-medium text-[#524950] block sm:inline">Rambut dan Kecantikan</span>
         </div>
       </div>

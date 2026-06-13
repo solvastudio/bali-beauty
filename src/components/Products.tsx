@@ -45,6 +45,35 @@ export default function Products() {
     };
   }, []);
 
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollState = () => {
+    if (carouselRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
+      setCanScrollLeft(scrollLeft > 5);
+      setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 5);
+    }
+  };
+
+  useEffect(() => {
+    const container = carouselRef.current;
+    if (container) {
+      container.addEventListener("scroll", updateScrollState);
+      updateScrollState();
+
+      const observer = new ResizeObserver(() => {
+        updateScrollState();
+      });
+      observer.observe(container);
+
+      return () => {
+        container.removeEventListener("scroll", updateScrollState);
+        observer.disconnect();
+      };
+    }
+  }, [isMounted]);
+
   const handleScroll = (direction: "left" | "right") => {
     if (carouselRef.current) {
       const container = carouselRef.current;
@@ -97,9 +126,9 @@ export default function Products() {
                 <p className="leading-none text-[#b584ae] text-[20px] tracking-wider uppercase m-0">
                   our Products
                 </p>
-                <h2 className="capitalize text-brand-dark text-[40px] tracking-tight font-sans font-bold m-0 leading-tight">
+                <h2 className="capitalize text-brand-dark text-[40px] tracking-tight font-sans font-medium m-0 leading-tight">
                   Perawatan yang Tidak Berhenti di{" "}
-                  <span className="font-accent font-medium text-[#524950] not-italic">
+                  <span className="font-accent font-medium text-[#524950] italic">
                     Salon
                   </span>
                 </h2>
@@ -212,27 +241,59 @@ export default function Products() {
 
             </div>
 
-            {/* Slider Navigation (Node 12:840) - Prev button rotated to point left */}
+            {/* Slider Navigation (Node 12:840) */}
             <div className="flex gap-[10px] items-center relative shrink-0">
               <button
                 onClick={() => handleScroll("left")}
-                className="cursor-pointer hover:scale-105 transition-all duration-300 border-none bg-transparent"
+                disabled={!canScrollLeft}
+                className={cn(
+                  "w-[50px] h-[50px] rounded-full flex items-center justify-center transition-all active:scale-95 border-none",
+                  canScrollLeft
+                    ? "bg-[#B584AE] hover:bg-[#a2739c] cursor-pointer shadow-[0px_4px_10px_rgba(0,0,0,0.15)]"
+                    : "bg-[#B584AE]/40 opacity-50 cursor-not-allowed"
+                )}
+                aria-label="Previous Product"
               >
-                <img
-                  src="/products/prev-btn.svg"
-                  alt="Previous"
-                  className="w-[50px] h-[50px] rotate-180"
-                />
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#F6EBDD"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-5 h-5"
+                >
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
               </button>
               <button
                 onClick={() => handleScroll("right")}
-                className="cursor-pointer hover:scale-105 transition-all duration-300 border-none bg-transparent"
+                disabled={!canScrollRight}
+                className={cn(
+                  "w-[50px] h-[50px] rounded-full flex items-center justify-center transition-all active:scale-95 border-none",
+                  canScrollRight
+                    ? "bg-[#B584AE] hover:bg-[#a2739c] cursor-pointer shadow-[0px_4px_10px_rgba(0,0,0,0.15)]"
+                    : "bg-[#B584AE]/40 opacity-50 cursor-not-allowed"
+                )}
+                aria-label="Next Product"
               >
-                <img
-                  src="/products/next-btn.svg"
-                  alt="Next"
-                  className="w-[50px] h-[50px]"
-                />
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#F6EBDD"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-5 h-5"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
               </button>
             </div>
 
@@ -255,9 +316,9 @@ export default function Products() {
             our Products
           </p>
           <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-6 w-full">
-            <h2 className="font-sans text-3xl sm:text-4xl font-bold text-brand-dark tracking-tight leading-tight m-0 capitalize max-w-xl">
+            <h2 className="font-sans text-3xl sm:text-4xl font-medium text-brand-dark tracking-tight leading-tight m-0 capitalize max-w-xl">
               Perawatan yang Tidak Berhenti di{" "}
-              <span className="font-accent font-medium text-[#524950] not-italic">
+              <span className="font-accent font-medium text-[#524950] italic">
                 Salon
               </span>
             </h2>
@@ -364,27 +425,59 @@ export default function Products() {
           </div>
         </div>
 
-        {/* Slider Navigation for Mobile - Prev button rotated to point left */}
+        {/* Slider Navigation for Mobile */}
         <div className="flex gap-4 items-center justify-center mt-2">
           <button
             onClick={() => handleScroll("left")}
-            className="cursor-pointer hover:scale-105 transition-all duration-300 border-none bg-transparent"
+            disabled={!canScrollLeft}
+            className={cn(
+              "w-12 h-12 rounded-full flex items-center justify-center transition-all border-none",
+              canScrollLeft
+                ? "bg-[#B584AE] active:bg-[#a2739c] cursor-pointer shadow-[0px_2px_6px_rgba(0,0,0,0.15)]"
+                : "bg-[#B584AE]/20 opacity-40 cursor-not-allowed"
+            )}
+            aria-label="Previous Product"
           >
-            <img
-              src="/products/prev-btn.svg"
-              alt="Previous"
-              className="w-10 h-10 rotate-180"
-            />
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#F6EBDD"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-5 h-5"
+            >
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
           </button>
           <button
             onClick={() => handleScroll("right")}
-            className="cursor-pointer hover:scale-105 transition-all duration-300 border-none bg-transparent"
+            disabled={!canScrollRight}
+            className={cn(
+              "w-12 h-12 rounded-full flex items-center justify-center transition-all border-none",
+              canScrollRight
+                ? "bg-[#B584AE] active:bg-[#a2739c] cursor-pointer shadow-[0px_2px_6px_rgba(0,0,0,0.15)]"
+                : "bg-[#B584AE]/20 opacity-40 cursor-not-allowed"
+            )}
+            aria-label="Next Product"
           >
-            <img
-              src="/products/next-btn.svg"
-              alt="Next"
-              className="w-10 h-10"
-            />
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#F6EBDD"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-5 h-5"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
           </button>
         </div>
       </div>

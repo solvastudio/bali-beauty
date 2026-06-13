@@ -36,7 +36,7 @@ export default function OutletCard({
 
       {/* Konten Text */}
       <div className="flex flex-col gap-4 lg:gap-[20px] items-start w-full">
-        <h3 className="font-sans font-bold text-2xl lg:text-[32px] text-brand-dark tracking-tight leading-tight capitalize">
+        <h3 className="font-sans font-semibold text-2xl lg:text-[32px] text-brand-dark tracking-tight leading-tight capitalize">
           {name}
         </h3>
 
