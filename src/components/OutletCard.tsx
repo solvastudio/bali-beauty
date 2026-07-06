@@ -72,8 +72,8 @@ export default function OutletCard({
           <WhatsAppButton 
             phone={waPhone}
             message={waMessage}
-            className="w-full min-h-[52px] lg:min-h-[60px] h-auto py-2 text-sm lg:text-[16px] font-sans font-medium uppercase tracking-wider gap-2 border-2 border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-brand-bg transition-all duration-300 whitespace-normal text-center leading-tight"
-            arrowClassName="brightness-0 group-hover/button:brightness-100"
+            theme="dark"
+            className="w-full min-h-[52px] lg:min-h-[60px] h-auto py-2 text-sm lg:text-[16px] whitespace-normal text-center leading-tight"
             wrapperClassName="w-full"
           />
           

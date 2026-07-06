@@ -1,31 +1,55 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { SliderNavButton } from "./ui/SliderNavButton";
 
 interface TestimonialItem {
   id: number;
   quote: string;
   name: string;
+  branch: string;
   image: string;
 }
 
 const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 1,
-    quote: "Pelayanannya benar-benar detail dan profesional. Rambutku terasa jauh lebih sehat dan hasilnya sesuai banget sama yang aku mau. Tempatnya juga nyaman banget.",
+    quote:
+      "Pelayanannya benar-benar detail dan profesional. Rambutku terasa jauh lebih sehat dan hasilnya sesuai banget sama yang aku mau. Tempatnya juga nyaman banget.",
     name: "Cempaka Tjandra",
+    branch: "Cabang Yehmbang",
     image: "/testimonials/profile1.png",
   },
   {
     id: 2,
-    quote: "Tempatnya sangat bersih dan estetik, pelayanannya ramah sekali. Hair stylist-nya sangat teliti dalam memotong dan menata rambut saya. Sangat recommended!",
+    quote:
+      "Tempatnya sangat bersih dan estetik, pelayanannya ramah sekali. Hair stylist-nya sangat teliti dalam memotong dan menata rambut saya. Sangat recommended!",
     name: "Dian Sastrowardoyo",
+    branch: "Cabang Ijogading",
     image: "/testimonials/profile2.png",
   },
   {
     id: 3,
-    quote: "Perawatan hair spa di sini luar biasa relaks. Produk yang digunakan berkualitas tinggi dan wanginya tahan lama. Pasti akan kembali lagi bulan depan.",
+    quote:
+      "Perawatan hair spa di sini luar biasa relaks. Produk yang digunakan berkualitas tinggi dan wanginya tahan lama. Pasti akan kembali lagi bulan depan.",
     name: "Rania Amanda",
-    image: "/testimonials/profile2.png", // Reusing profile2 for visual consistency
+    branch: "Cabang Mambal",
+    image: "/testimonials/profile2.png",
+  },
+  {
+    id: 4,
+    quote:
+      "Pelayanannya benar-benar detail dan profesional. Rambutku terasa jauh lebih sehat dan hasilnya sesuai banget sama yang aku mau. Tempatnya juga nyaman banget.",
+    name: "Cempaka Tjandra",
+    branch: "Cabang Yehmbang",
+    image: "/testimonials/profile1.png",
+  },
+  {
+    id: 5,
+    quote:
+      "Pelayanannya benar-benar detail dan profesional. Rambutku terasa jauh lebih sehat dan hasilnya sesuai banget sama yang aku mau. Tempatnya juga nyaman banget.",
+    name: "Cempaka Tjandra",
+    branch: "Cabang Yehmbang",
+    image: "/testimonials/profile1.png",
   },
 ];
 
@@ -59,7 +83,7 @@ export default function Testimonials() {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.15 },
     );
 
     if (sectionRef.current) {
@@ -129,7 +153,9 @@ export default function Testimonials() {
       <div
         className={cn(
           "hidden lg:flex justify-center w-[calc(100%+100px)] lg:mx-[-50px] overflow-hidden relative transition-all duration-1000 ease-out z-10",
-          isVisible && isMounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+          isVisible && isMounted
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-12",
         )}
         style={{
           height: `${1110 * scale}px`,
@@ -168,7 +194,7 @@ export default function Testimonials() {
 
           {/* Sliding Cards Container */}
           <div
-            className="absolute top-[299px] h-[546px] w-[3000px] transition-transform duration-500 ease-in-out flex gap-[29px]"
+            className="absolute top-[299px] h-[546px] w-[5000px] transition-transform duration-500 ease-in-out flex gap-[29px]"
             style={{
               transform: `translateX(-${activeIndex * 737}px)`,
               left: "53px",
@@ -180,13 +206,13 @@ export default function Testimonials() {
                 <div
                   key={item.id}
                   className={cn(
-                    "w-[708px] h-[546px] rounded-[20px] shrink-0 relative transition-all duration-500 ease-in-out p-[38px] flex flex-col justify-between shadow-[0px_4px_30px_rgba(0,0,0,0.02)]",
+                    "w-[708px] h-[546px] rounded-[20px] shrink-0 relative transition-all duration-500 ease-in-out p-[30px] flex flex-col justify-between shadow-[0px_4px_30px_rgba(0,0,0,0.02)]",
                     isActive
                       ? "bg-[#524950] text-white"
-                      : "bg-[rgba(246,235,221,0.5)] text-brand-dark"
+                      : "bg-[rgba(246,235,221,0.5)] text-brand-dark",
                   )}
                   data-node-id={
-                    index === 0 ? "12:903" : index === 1 ? "12:904" : "12:905"
+                    index === 0 ? "168:1268" : index === 1 ? "168:1276" : index === 2 ? "168:1284" : undefined
                   }
                 >
                   {/* Quote Icon */}
@@ -225,6 +251,12 @@ export default function Testimonials() {
                       <p className="capitalize font-sans font-bold leading-tight text-[24px] m-0 w-full">
                         {item.name}
                       </p>
+                      <p className={cn(
+                        "font-sans font-normal leading-tight text-[16px] m-0 w-full mt-1",
+                        isActive ? "text-white/80" : "text-brand-dark/70"
+                      )}>
+                        {item.branch}
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -233,77 +265,23 @@ export default function Testimonials() {
           </div>
 
           {/* Track Indicator Line */}
-          <div className="absolute left-[53px] top-[906px] w-[1622px] h-[2px] bg-[#B584AE]/15" />
-
-          {/* Active Progress Bar segment */}
-          <div
-            className="absolute h-[2px] bg-[#b584ae] transition-all duration-500 ease-in-out"
-            style={{
-              left: `${53 + activeIndex * 737}px`,
-              width: "708px",
-            }}
-          />
+          <div className="absolute left-[53px] top-[906px] w-[1622px] h-[2px] bg-[#B584AE]/15 overflow-hidden">
+            <div
+              className="absolute h-full bg-[#b584ae] transition-all duration-500 ease-in-out"
+              style={{
+                left: `${(activeIndex / TESTIMONIALS.length) * 100}%`,
+                width: `${100 / TESTIMONIALS.length}%`,
+              }}
+            />
+          </div>
 
           {/* Navigation Controls (Node 12:930) */}
           <div
             className="absolute flex gap-[10px] items-center left-[53px] top-[967px]"
             data-node-id="12:930"
           >
-            {/* Prev Button */}
-            <button
-              onClick={handlePrev}
-              disabled={!canPrev}
-              className={cn(
-                "w-[50px] h-[50px] rounded-full flex items-center justify-center transition-all active:scale-95",
-                canPrev
-                  ? "bg-[#B584AE] hover:bg-[#a2739c] cursor-pointer shadow-[0px_4px_10px_rgba(0,0,0,0.15)]"
-                  : "bg-[#B584AE]/40 opacity-50 cursor-not-allowed"
-              )}
-              aria-label="Previous Testimonial"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#F6EBDD"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-5 h-5"
-              >
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-              </svg>
-            </button>
-
-            {/* Next Button */}
-            <button
-              onClick={handleNext}
-              disabled={!canNext}
-              className={cn(
-                "w-[50px] h-[50px] rounded-full flex items-center justify-center transition-all active:scale-95",
-                canNext
-                  ? "bg-[#B584AE] hover:bg-[#a2739c] cursor-pointer shadow-[0px_4px_10px_rgba(0,0,0,0.15)]"
-                  : "bg-[#B584AE]/40 opacity-50 cursor-not-allowed"
-              )}
-              aria-label="Next Testimonial"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#F6EBDD"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-5 h-5"
-              >
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
+            <SliderNavButton direction="left" variant="desktop" onClick={handlePrev} disabled={!canPrev} />
+            <SliderNavButton direction="right" variant="desktop" onClick={handleNext} disabled={!canNext} />
           </div>
         </div>
       </div>
@@ -311,15 +289,7 @@ export default function Testimonials() {
       {/* ========================================================================= */}
       {/* MOBILE & TABLET VIEWPORTS (< lg) - Swipeable Slider Layout */}
       {/* ========================================================================= */}
-      <div
-        className={cn(
-          "relative z-10 w-full py-16 md:py-24 lg:hidden flex flex-col gap-10 transition-all duration-1000 ease-out",
-          isVisible && !isDesktop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        )}
-        style={{
-          display: isMounted && isDesktop ? "none" : "flex",
-        }}
-      >
+      <div className="relative z-10 w-full py-16 md:py-24 lg:hidden flex flex-col gap-10 transition-all duration-1000 ease-out">
         {/* Title */}
         <div className="flex flex-col gap-1 items-start w-full">
           <p className="text-[#b584ae] text-sm md:text-base tracking-wider uppercase font-sans font-semibold m-0">
@@ -334,7 +304,7 @@ export default function Testimonials() {
         </div>
 
         {/* Swipeable container using touch translate */}
-        <div 
+        <div
           className="w-full overflow-hidden relative"
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
@@ -355,7 +325,7 @@ export default function Testimonials() {
                       "w-full rounded-2xl p-6 sm:p-10 flex flex-col gap-8 shadow-md min-h-[380px] justify-between transition-colors duration-500",
                       isActive
                         ? "bg-[#524950] text-white"
-                        : "bg-[rgba(246,235,221,0.5)] text-brand-dark"
+                        : "bg-[rgba(246,235,221,0.5)] text-brand-dark",
                     )}
                   >
                     {/* Quote Icon */}
@@ -383,9 +353,17 @@ export default function Testimonials() {
                         className="w-12 h-12 rounded-full object-cover shrink-0"
                         src={item.image}
                       />
-                      <p className="font-sans font-bold text-base sm:text-lg m-0">
-                        {item.name}
-                      </p>
+                      <div className="flex flex-col">
+                        <p className="font-sans font-bold text-base sm:text-lg m-0">
+                          {item.name}
+                        </p>
+                        <p className={cn(
+                          "font-sans text-xs sm:text-sm m-0 mt-0.5",
+                          isActive ? "text-white/80" : "text-brand-dark/70"
+                        )}>
+                          {item.branch}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -409,61 +387,8 @@ export default function Testimonials() {
 
           {/* Navigation Controls */}
           <div className="flex gap-4 items-center">
-            {/* Prev Button */}
-            <button
-              onClick={handlePrev}
-              disabled={!canPrev}
-              className={cn(
-                "w-12 h-12 rounded-full flex items-center justify-center transition-all",
-                canPrev
-                  ? "bg-[#B584AE] active:bg-[#a2739c] cursor-pointer shadow-[0px_2px_6px_rgba(0,0,0,0.15)]"
-                  : "bg-[#B584AE]/20 opacity-40 cursor-not-allowed"
-              )}
-              aria-label="Previous Testimonial"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#F6EBDD"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-5 h-5"
-              >
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-              </svg>
-            </button>
-
-            {/* Next Button */}
-            <button
-              onClick={handleNext}
-              disabled={!canNext}
-              className={cn(
-                "w-12 h-12 rounded-full flex items-center justify-center transition-all",
-                canNext
-                  ? "bg-[#B584AE] active:bg-[#a2739c] cursor-pointer shadow-[0px_2px_6px_rgba(0,0,0,0.15)]"
-                  : "bg-[#B584AE]/20 opacity-40 cursor-not-allowed"
-              )}
-              aria-label="Next Testimonial"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#F6EBDD"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-5 h-5"
-              >
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
+            <SliderNavButton direction="left" variant="mobile" onClick={handlePrev} disabled={!canPrev} />
+            <SliderNavButton direction="right" variant="mobile" onClick={handleNext} disabled={!canNext} />
           </div>
         </div>
       </div>

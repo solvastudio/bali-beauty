@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { SliderNavButton } from "./ui/SliderNavButton";
 
 const IMAGES = [
   { id: 1, src: "/gallery/gallery-1.png", desktopHeight: "h-[654px]", mobileHeight: "h-[320px]" },
-  { id: 2, src: "/gallery/gallery-1.png", desktopHeight: "h-[441px]", mobileHeight: "h-[240px]" },
-  { id: 3, src: "/gallery/gallery-1.png", desktopHeight: "h-[765px]", mobileHeight: "h-[380px]" },
+  { id: 2, src: "/gallery/gallery-1.png", desktopHeight: "h-[441px]", mobileHeight: "h-[220px]" },
+  { id: 3, src: "/gallery/gallery-1.png", desktopHeight: "h-[809px]", mobileHeight: "h-[400px]" },
   { id: 4, src: "/gallery/gallery-1.png", desktopHeight: "h-[654px]", mobileHeight: "h-[320px]" },
+  { id: 5, src: "/gallery/gallery-1.png", desktopHeight: "h-[654px]", mobileHeight: "h-[320px]" },
+  { id: 6, src: "/gallery/gallery-1.png", desktopHeight: "h-[441px]", mobileHeight: "h-[220px]" },
+  { id: 7, src: "/gallery/gallery-1.png", desktopHeight: "h-[809px]", mobileHeight: "h-[400px]" },
+  { id: 8, src: "/gallery/gallery-1.png", desktopHeight: "h-[654px]", mobileHeight: "h-[320px]" },
 ];
 
 export default function Gallery() {
@@ -18,6 +23,7 @@ export default function Gallery() {
 
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const updateScrollState = () => {
     if (galleryRef.current) {
@@ -55,6 +61,14 @@ export default function Gallery() {
         const scrollAmount = direction === "left" ? -(cardWidth + gap) : (cardWidth + gap);
         container.scrollBy({ left: scrollAmount, behavior: "smooth" });
       }
+    }
+  };
+
+  const handleDesktopScroll = (direction: "left" | "right") => {
+    if (direction === "left") {
+      setActiveIndex((prev) => Math.max(0, prev - 1));
+    } else {
+      setActiveIndex((prev) => Math.min(4, prev + 1));
     }
   };
 
@@ -97,7 +111,7 @@ export default function Gallery() {
     <section
       id="gallery"
       ref={sectionRef}
-      className="relative bg-brand-bg -mx-6 md:-mx-12 lg:mx-[-50px] px-6 md:px-12 lg:px-[50px] overflow-hidden z-10 select-none"
+      className="relative bg-brand-bg -mx-6 md:-mx-12 lg:mx-[-50px] px-6 md:px-12 lg:px-[50px] overflow-hidden z-10 select-none animate-fadeIn"
       style={{
         height: isMounted && isDesktop ? `${1200 * scale}px` : "auto",
       }}
@@ -107,7 +121,7 @@ export default function Gallery() {
       {/* ========================================================================= */}
       <div
         className={cn(
-          "hidden lg:flex justify-center w-[calc(100%+100px)] lg:mx-[-50px] overflow-hidden relative h-[1200px] transition-all duration-1200 cubic-bezier(0.16, 1, 0.3, 1)",
+          "hidden lg:flex justify-center w-[calc(100%+100px)] lg:mx-[-50px] overflow-hidden relative h-[1200px] transition-all duration-1000 ease-out",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
         )}
         style={{
@@ -121,110 +135,77 @@ export default function Gallery() {
             transformOrigin: "top center",
           }}
         >
-          {/* Main Layout Container (Node 12:1061) */}
+          {/* Main Layout Container (Node 168:1490) */}
           <div
-            className="absolute flex flex-col gap-[60px] items-center left-[-223px] top-[84px] w-[2174px]"
-            data-node-id="12:1061"
+            className="absolute flex flex-col gap-[60px] items-center left-0 right-0 top-[84px] w-[1728px]"
+            data-node-id="168:1490"
           >
-            {/* Header (Node 12:1062) */}
+            {/* Header (Node 168:1491) */}
             <div
               className="[word-break:break-word] flex flex-col font-sans font-medium gap-[10px] items-center relative shrink-0 text-center w-[824px]"
-              data-node-id="12:1062"
+              data-node-id="168:1491"
             >
               <p
                 className="leading-[normal] relative shrink-0 text-[#b584ae] text-[20px] tracking-[-0.4px] uppercase w-full"
-                data-node-id="12:1063"
+                data-node-id="168:1492"
               >
                 gallery
               </p>
               <h2
-                className="capitalize leading-[normal] relative shrink-0 text-brand-dark text-[40px] tracking-[-0.8px] w-full"
-                data-node-id="12:1064"
+                className="capitalize leading-[normal] relative shrink-0 text-brand-dark text-[40px] tracking-[-0.8px] w-full font-sans font-medium"
+                data-node-id="168:1493"
               >
                 <span>Setiap Detail, </span>
                 <span className="font-accent italic text-[#524950]">Sebuah Cerita</span>
               </h2>
             </div>
 
-            {/* Images (Node 12:1065) */}
-            <div
-              className="flex gap-[30px] items-start relative shrink-0 w-full"
-              data-node-id="12:1065"
-            >
-              {IMAGES.map((img) => (
-                <div
-                  key={img.id}
-                  className={cn(
-                    "relative rounded-[20px] shrink-0 w-[521px] transition-all duration-700 ease-out hover:scale-[1.02] hover:shadow-xl",
-                    img.desktopHeight
-                  )}
-                  style={{
-                    boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.05)",
-                  }}
-                >
-                  <img
-                    alt={`Bali Beauty Gallery ${img.id}`}
-                    className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"
-                    src={img.src}
-                  />
-                </div>
-              ))}
+            {/* Gallery Images Row Container (Window viewport) */}
+            <div className="relative w-full h-[809px] overflow-hidden">
+              {/* Sliding Images Wrapper */}
+              <div
+                className="absolute flex gap-[30px] items-start transition-transform duration-500 ease-in-out w-[4378px]"
+                style={{
+                  transform: `translateX(-${activeIndex * 551}px)`,
+                  left: "-223px",
+                }}
+                data-node-id="168:1494"
+              >
+                {IMAGES.map((img, idx) => (
+                  <div
+                    key={img.id}
+                    className={cn(
+                      "relative rounded-[20px] shrink-0 w-[521px] transition-all duration-700 ease-out hover:scale-[1.02] hover:shadow-xl overflow-hidden",
+                      img.desktopHeight
+                    )}
+                    style={{
+                      boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.05)",
+                    }}
+                    data-node-id={
+                      idx === 0 ? "168:1495" :
+                      idx === 1 ? "168:1496" :
+                      idx === 2 ? "168:1497" :
+                      idx === 3 ? "168:1498" :
+                      idx === 4 ? "168:1500" :
+                      idx === 5 ? "168:1501" :
+                      idx === 6 ? "168:1502" :
+                      idx === 7 ? "168:1503" : undefined
+                    }
+                  >
+                    <img
+                      alt={`Bali Beauty Gallery ${img.id}`}
+                      className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[20px] size-full"
+                      src={img.src}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
 
             {/* Slider Navigation */}
             <div className="flex gap-[10px] items-center relative shrink-0">
-              <button
-                onClick={() => handleScroll("left")}
-                disabled={!canScrollLeft}
-                className={cn(
-                  "w-[50px] h-[50px] rounded-full flex items-center justify-center transition-all active:scale-95 border-none",
-                  canScrollLeft
-                    ? "bg-[#B584AE] hover:bg-[#a2739c] cursor-pointer shadow-[0px_4px_10px_rgba(0,0,0,0.15)]"
-                    : "bg-[#B584AE]/40 opacity-50 cursor-not-allowed"
-                )}
-                aria-label="Previous Image"
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#F6EBDD"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="w-5 h-5"
-                >
-                  <line x1="19" y1="12" x2="5" y2="12"></line>
-                  <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-              </button>
-              <button
-                onClick={() => handleScroll("right")}
-                disabled={!canScrollRight}
-                className={cn(
-                  "w-[50px] h-[50px] rounded-full flex items-center justify-center transition-all active:scale-95 border-none",
-                  canScrollRight
-                    ? "bg-[#B584AE] hover:bg-[#a2739c] cursor-pointer shadow-[0px_4px_10px_rgba(0,0,0,0.15)]"
-                    : "bg-[#B584AE]/40 opacity-50 cursor-not-allowed"
-                )}
-                aria-label="Next Image"
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#F6EBDD"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="w-5 h-5"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </button>
+              <SliderNavButton direction="left" variant="desktop" onClick={() => handleDesktopScroll("left")} disabled={activeIndex === 0} />
+              <SliderNavButton direction="right" variant="desktop" onClick={() => handleDesktopScroll("right")} disabled={activeIndex === 4} />
             </div>
           </div>
         </div>
@@ -274,58 +255,8 @@ export default function Gallery() {
 
         {/* Slider Navigation for Mobile */}
         <div className="flex gap-4 items-center justify-center mt-2">
-          <button
-            onClick={() => handleScroll("left")}
-            disabled={!canScrollLeft}
-            className={cn(
-              "w-12 h-12 rounded-full flex items-center justify-center transition-all border-none",
-              canScrollLeft
-                ? "bg-[#B584AE] active:bg-[#a2739c] cursor-pointer shadow-[0px_2px_6px_rgba(0,0,0,0.15)]"
-                : "bg-[#B584AE]/20 opacity-40 cursor-not-allowed"
-            )}
-            aria-label="Previous Image"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#F6EBDD"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-5 h-5"
-            >
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-          </button>
-          <button
-            onClick={() => handleScroll("right")}
-            disabled={!canScrollRight}
-            className={cn(
-              "w-12 h-12 rounded-full flex items-center justify-center transition-all border-none",
-              canScrollRight
-                ? "bg-[#B584AE] active:bg-[#a2739c] cursor-pointer shadow-[0px_2px_6px_rgba(0,0,0,0.15)]"
-                : "bg-[#B584AE]/20 opacity-40 cursor-not-allowed"
-            )}
-            aria-label="Next Image"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#F6EBDD"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-5 h-5"
-            >
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
+          <SliderNavButton direction="left" variant="mobile" onClick={() => handleScroll("left")} disabled={!canScrollLeft} />
+          <SliderNavButton direction="right" variant="mobile" onClick={() => handleScroll("right")} disabled={!canScrollRight} />
         </div>
       </div>
     </section>

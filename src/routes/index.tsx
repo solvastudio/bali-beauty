@@ -19,9 +19,9 @@ function App() {
       <Outlets />
       <Services />
       <Products />
+      <Cta />
       <Testimonials />
       <Gallery />
-      <Cta />
       <Footer />
     </main>
   );

@@ -129,23 +129,18 @@ body {
   margin: 0;
   color: var(--color-brand-bg);
   font-family: var(--font-sans);
-  background-color: var(--color-brand-dark);
-  background: var(--color-brand-dark);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 a {
-  color: var(--lagoon-deep);
   text-decoration-color: rgba(50, 143, 151, 0.4);
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
 
-a:hover {
-  color: #246f76;
-}
+
 
 code {
   font-size: 0.9em;
@@ -632,8 +627,6 @@ a {
   animation-delay: 700ms;
 }
 
-
-
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
@@ -647,13 +640,18 @@ html {
   scroll-behavior: smooth;
 }
 
-#about-us, #services, #outlets, #products {
+#about-us,
+#services,
+#outlets,
+#products {
   scroll-margin-top: 120px;
 }
 
 @media (max-width: 1023px) {
-  #about-us, #services, #outlets, #products {
+  #about-us,
+  #services,
+  #outlets,
+  #products {
     scroll-margin-top: 90px;
   }
 }
-

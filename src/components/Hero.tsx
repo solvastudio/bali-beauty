@@ -101,7 +101,7 @@ export default function Hero() {
             </p>
 
             {/* CTA Button */}
-            <WhatsAppButton className="w-[249px] h-[60px] text-base font-sans font-medium uppercase tracking-wider gap-2 cursor-pointer shadow-[0px_2px_6px_rgba(181,132,174,0.08),0px_6px_16px_rgba(181,132,174,0.12)]" />
+            <WhatsAppButton className="w-[249px] h-[60px] text-base" />
           </div>
         </div>
       </div>
@@ -149,7 +149,7 @@ export default function Hero() {
           </p>
 
           {/* CTA Button */}
-          <WhatsAppButton className="h-[52px] md:h-[60px] px-6 md:px-8 text-xs md:text-base font-semibold uppercase tracking-wider gap-2 cursor-pointer shadow-lg" />
+          <WhatsAppButton className="h-[52px] md:h-[60px] px-6 md:px-8 text-xs md:text-base font-semibold" />
         </div>
       </div>
     </section>
