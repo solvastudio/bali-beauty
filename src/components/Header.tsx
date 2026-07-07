@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useScrollPosition } from "@/hooks/useScrollPosition";
 
 const logoUrl = "/logo.png";
 
@@ -9,52 +10,49 @@ interface HeaderProps {
   mobileOnly?: boolean;
 }
 
+interface LinkItem {
+  to: string;
+  label: string;
+}
+
+const linksLeft: LinkItem[] = [
+  { to: "/", label: "Home" },
+  { to: "/#services", label: "Service" },
+  { to: "/#products", label: "Products" },
+];
+
+const linksRight: LinkItem[] = [
+  { to: "/#outlets", label: "Outlets" },
+  { to: "/#gallery", label: "Galerry" },
+  { to: "/#contact", label: "Contact Us" },
+];
+
+const allLinks = [...linksLeft, ...linksRight];
+
+function NavLink({ link, onClick }: { link: LinkItem; onClick: (e: React.MouseEvent<HTMLAnchorElement>, to: string) => void }) {
+  return (
+    <Link
+      to={link.to}
+      onClick={(e) => onClick(e, link.to)}
+      className="relative transition-opacity hover:opacity-85 text-brand-dark! after:absolute after:bottom-[-2px] after:left-0 after:h-[2px] after:w-full after:scale-x-0 after:bg-brand-dark after:transition-transform after:duration-300 hover:after:scale-x-100 after:origin-left"
+    >
+      {link.label}
+    </Link>
+  );
+}
+
 export default function Header({ desktopOnly, mobileOnly }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isForceExpanded, setIsForceExpanded] = useState(false);
+  
+  const { isScrolled, scrollDelta } = useScrollPosition(50);
 
+  // If user scrolls page significantly (> 30px), collapse the navbar
   useEffect(() => {
-    let lastScrollY = window.scrollY;
-
-    const handleScrollEvent = () => {
-      const currentScrollY = window.scrollY;
-
-      if (currentScrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-        setIsForceExpanded(false);
-      }
-
-      // Jika header sedang dipaksa terbuka (isForceExpanded), tutup kembali
-      // jika pengguna menggulir halaman lebih dari 30px
-      if (Math.abs(currentScrollY - lastScrollY) > 30) {
-        setIsForceExpanded(false);
-        lastScrollY = currentScrollY;
-      }
-    };
-
-    // Panggil langsung saat mount untuk menginisialisasi status scroll
-    handleScrollEvent();
-
-    window.addEventListener("scroll", handleScrollEvent);
-    return () => window.removeEventListener("scroll", handleScrollEvent);
-  }, []);
-
-  const linksLeft = [
-    { to: "/", label: "Home" },
-    { to: "/#services", label: "Service" },
-    { to: "/#products", label: "Products" },
-  ];
-
-  const linksRight = [
-    { to: "/#outlets", label: "Outlets" },
-    { to: "/#gallery", label: "Galerry" },
-    { to: "/#contact", label: "Contact Us" },
-  ];
-
-  const allLinks = [...linksLeft, ...linksRight];
+    if (scrollDelta > 30) {
+      setIsForceExpanded(false);
+    }
+  }, [scrollDelta]);
 
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, to: string) => {
     if (to.startsWith("/#")) {
@@ -100,14 +98,7 @@ export default function Header({ desktopOnly, mobileOnly }: HeaderProps) {
             }`}
           >
             {linksLeft.map((link) => (
-              <Link
-                key={link.label}
-                to={link.to}
-                onClick={(e) => handleScroll(e, link.to)}
-                className="relative transition-opacity hover:opacity-85 text-brand-dark! after:absolute after:bottom-[-2px] after:left-0 after:h-[2px] after:w-full after:scale-x-0 after:bg-brand-dark after:transition-transform after:duration-300 hover:after:scale-x-100 after:origin-left"
-              >
-                {link.label}
-              </Link>
+              <NavLink key={link.label} link={link} onClick={handleScroll} />
             ))}
           </div>
 
@@ -148,14 +139,7 @@ export default function Header({ desktopOnly, mobileOnly }: HeaderProps) {
             }`}
           >
             {linksRight.map((link) => (
-              <Link
-                key={link.label}
-                to={link.to}
-                onClick={(e) => handleScroll(e, link.to)}
-                className="relative transition-opacity hover:opacity-85 text-brand-dark! after:absolute after:bottom-[-2px] after:left-0 after:h-[2px] after:w-full after:scale-x-0 after:bg-brand-dark after:transition-transform after:duration-300 hover:after:scale-x-100 after:origin-left"
-              >
-                {link.label}
-              </Link>
+              <NavLink key={link.label} link={link} onClick={handleScroll} />
             ))}
           </div>
         </div>

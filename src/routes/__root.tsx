@@ -2,6 +2,8 @@ import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import Header from '../components/Header'
+import { BranchModalProvider } from '../context/BranchModalContext'
+import CtaCabangModal from '../components/CtaCabangModal'
 
 import appCss from '../styles.css?url'
 
@@ -44,8 +46,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="font-sans antialiased wrap-anywhere selection:bg-[rgba(79,184,178,0.24)]">
-        <Header />
-        {children}
+        <BranchModalProvider>
+          <Header />
+          {children}
+          <CtaCabangModal />
+        </BranchModalProvider>
         <TanStackDevtools
           config={{
             position: 'bottom-right',

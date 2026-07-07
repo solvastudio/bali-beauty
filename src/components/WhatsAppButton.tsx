@@ -1,5 +1,6 @@
 import { Button } from './ui/button'
 import { cn } from '@/lib/utils'
+import { useBranchModal } from '@/context/BranchModalContext'
 
 interface WhatsAppButtonProps {
   className?: string
@@ -8,6 +9,7 @@ interface WhatsAppButtonProps {
   arrowClassName?: string
   wrapperClassName?: string
   theme?: "light" | "dark" // "light" (for dark backgrounds like Hero), "dark" (for light backgrounds like CTA and Outlets)
+  directWA?: boolean
 }
 
 export default function WhatsAppButton({
@@ -16,8 +18,10 @@ export default function WhatsAppButton({
   message = "Hello Bali Beauty, I would like to book an appointment.",
   arrowClassName,
   wrapperClassName,
-  theme = "light"
+  theme = "light",
+  directWA = false
 }: WhatsAppButtonProps) {
+  const { openModal } = useBranchModal()
   const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
 
   // Encapsulated default styles depending on theme
@@ -29,32 +33,49 @@ export default function WhatsAppButton({
     ? ""
     : "brightness-0 group-hover/button:brightness-0 group-hover/button:invert";
 
-  return (
-    <a
-      href={whatsappUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn("block", wrapperClassName || "w-fit")}
+  const renderButton = () => (
+    <Button
+      variant="outline-capsule"
+      className={cn(
+        "rounded-full font-sans font-medium uppercase tracking-wider gap-2 cursor-pointer transition-all duration-300",
+        buttonStyles,
+        className
+      )}
+      onClick={!directWA ? (e) => {
+        e.preventDefault();
+        openModal();
+      } : undefined}
     >
-      <Button
-        variant="outline-capsule"
+      Book via WhatsApp
+      <img
+        src="/arrow.svg"
+        alt="Arrow icon"
         className={cn(
-          "rounded-full font-sans font-medium uppercase tracking-wider gap-2 cursor-pointer transition-all duration-300",
-          buttonStyles,
-          className
+          "h-4 w-4 shrink-0 rotate-45 transition-transform duration-300 group-hover/button:translate-x-1 group-hover/button:-translate-y-1",
+          arrowStyles,
+          arrowClassName
         )}
+      />
+    </Button>
+  )
+
+  if (directWA) {
+    return (
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cn("block", wrapperClassName || "w-fit")}
       >
-        Book via WhatsApp
-        <img
-          src="/arrow.svg"
-          alt="Arrow icon"
-          className={cn(
-            "h-4 w-4 shrink-0 rotate-45 transition-transform duration-300 group-hover/button:translate-x-1 group-hover/button:-translate-y-1",
-            arrowStyles,
-            arrowClassName
-          )}
-        />
-      </Button>
-    </a>
+        {renderButton()}
+      </a>
+    )
+  }
+
+  return (
+    <div className={cn("block", wrapperClassName || "w-fit")}>
+      {renderButton()}
+    </div>
   )
 }
+

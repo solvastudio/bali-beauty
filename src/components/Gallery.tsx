@@ -1,24 +1,48 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { SliderNavButton } from "./ui/SliderNavButton";
+import { useInView } from "@/hooks/useInView";
 
-const IMAGES = [
-  { id: 1, src: "/gallery/gallery-1.png", desktopHeight: "h-[654px]", mobileHeight: "h-[320px]" },
-  { id: 2, src: "/gallery/gallery-1.png", desktopHeight: "h-[441px]", mobileHeight: "h-[220px]" },
-  { id: 3, src: "/gallery/gallery-1.png", desktopHeight: "h-[809px]", mobileHeight: "h-[400px]" },
-  { id: 4, src: "/gallery/gallery-1.png", desktopHeight: "h-[654px]", mobileHeight: "h-[320px]" },
-  { id: 5, src: "/gallery/gallery-1.png", desktopHeight: "h-[654px]", mobileHeight: "h-[320px]" },
-  { id: 6, src: "/gallery/gallery-1.png", desktopHeight: "h-[441px]", mobileHeight: "h-[220px]" },
-  { id: 7, src: "/gallery/gallery-1.png", desktopHeight: "h-[809px]", mobileHeight: "h-[400px]" },
-  { id: 8, src: "/gallery/gallery-1.png", desktopHeight: "h-[654px]", mobileHeight: "h-[320px]" },
+interface GalleryImage {
+  id: number;
+  src: string;
+  size: 'small' | 'standard' | 'large';
+}
+
+const IMAGES: GalleryImage[] = [
+  { id: 1, src: "/gallery/gallery-1.png", size: "standard" },
+  { id: 2, src: "/gallery/gallery-1.png", size: "small" },
+  { id: 3, src: "/gallery/gallery-1.png", size: "large" },
+  { id: 4, src: "/gallery/gallery-1.png", size: "standard" },
+  { id: 5, src: "/gallery/gallery-1.png", size: "standard" },
+  { id: 6, src: "/gallery/gallery-1.png", size: "small" },
+  { id: 7, src: "/gallery/gallery-1.png", size: "large" },
+  { id: 8, src: "/gallery/gallery-1.png", size: "standard" },
+];
+
+const DESKTOP_HEIGHTS = {
+  small: "h-[441px]",
+  standard: "h-[654px]",
+  large: "h-[809px]",
+};
+
+const MOBILE_HEIGHTS = {
+  small: "h-[220px]",
+  standard: "h-[320px]",
+  large: "h-[400px]",
+};
+
+// Node IDs corresponding to index in Figma export to keep original references if needed
+const FIGMA_NODE_IDS = [
+  "168:1495", "168:1496", "168:1497", "168:1498",
+  "168:1500", "168:1501", "168:1502", "168:1503"
 ];
 
 export default function Gallery() {
   const [scale, setScale] = useState(1);
   const [isMounted, setIsMounted] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const { ref: sectionRef, isVisible } = useInView(0.1);
   const galleryRef = useRef<HTMLDivElement>(null);
 
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -78,7 +102,7 @@ export default function Gallery() {
       const isLg = window.innerWidth >= 1024;
       setIsDesktop(isLg);
       if (isLg) {
-        // Scale proportionally to fit 1728px width cleanly
+        // Scale proportionally to fit 1728px width cleanly (Figma Canvas Ratio)
         setScale(Math.min(1, window.innerWidth / 1728));
       } else {
         setScale(1);
@@ -87,23 +111,8 @@ export default function Gallery() {
     handleResize();
     window.addEventListener("resize", handleResize);
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
     return () => {
       window.removeEventListener("resize", handleResize);
-      observer.disconnect();
     };
   }, []);
 
@@ -176,21 +185,12 @@ export default function Gallery() {
                     key={img.id}
                     className={cn(
                       "relative rounded-[20px] shrink-0 w-[521px] transition-all duration-700 ease-out hover:scale-[1.02] hover:shadow-xl overflow-hidden",
-                      img.desktopHeight
+                      DESKTOP_HEIGHTS[img.size]
                     )}
                     style={{
                       boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.05)",
                     }}
-                    data-node-id={
-                      idx === 0 ? "168:1495" :
-                      idx === 1 ? "168:1496" :
-                      idx === 2 ? "168:1497" :
-                      idx === 3 ? "168:1498" :
-                      idx === 4 ? "168:1500" :
-                      idx === 5 ? "168:1501" :
-                      idx === 6 ? "168:1502" :
-                      idx === 7 ? "168:1503" : undefined
-                    }
+                    data-node-id={FIGMA_NODE_IDS[idx]}
                   >
                     <img
                       alt={`Bali Beauty Gallery ${img.id}`}
@@ -241,7 +241,7 @@ export default function Gallery() {
               key={img.id}
               className={cn(
                 "relative rounded-[16px] shrink-0 snap-center w-[260px] md:w-[320px] overflow-hidden shadow-md",
-                img.mobileHeight
+                MOBILE_HEIGHTS[img.size]
               )}
             >
               <img

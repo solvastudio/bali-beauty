@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { detailedServices, categorySubheaders } from "../data/detailedServices";
+import { detailedServices } from "../data/detailedServices";
 import ServiceCatalogCard from "../components/ServiceCatalogCard";
 import Cta from "../components/Cta";
 import Footer from "../components/Footer";

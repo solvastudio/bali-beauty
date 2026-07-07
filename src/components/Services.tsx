@@ -1,226 +1,57 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import ServiceCard from "./ServiceCard";
 import { cn } from "@/lib/utils";
+import { detailedServices } from "../data/detailedServices";
+import { useInView } from "@/hooks/useInView";
 
-const categories = [
-  "Hair Care",
-  "Nails",
-  "Eyelash",
-  "Facial",
-  "Massage",
-  "Waxing"
-];
+const categories = Object.keys(detailedServices);
 
-interface ServiceItem {
-  title: string;
-  description: string;
-  imageSrc: string;
-  imageClassName: string;
-  className: string;
-}
-
-const servicesByCategory: Record<string, ServiceItem[]> = {
-  "Hair Care": [
-    {
-      title: "Hair Cut",
-      description: "Potongan presisi sesuai bentuk wajah & gaya",
-      imageSrc: "/services/hair-cut.png",
-      imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[632px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-2 xl:col-span-2",
-    },
-    {
-      title: "Hair Wash & Styling",
-      description: "Cuci dan styling untuk tampilan rapi & fresh",
-      imageSrc: "/services/hair-wash.png",
-      imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[388px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-1 xl:col-span-1",
-    },
-    {
-      title: "Creambath",
-      description: "Perawatan relaksasi untuk nutrisi & kesehatan rambut",
-      imageSrc: "/services/creambath.png",
-      imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[388px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-1 xl:col-span-1",
-    },
-    {
-      title: "Smoothing",
-      description: "Meluruskan rambut dengan hasil natural & mudah diatur",
-      imageSrc: "/services/smoothing.png",
-      imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[388px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-1 xl:col-span-1",
-    },
-    {
-      title: "Keratin Treatment",
-      description: "Mengurangi frizz dan membuat rambut lebih halus & berkilau",
-      imageSrc: "/services/keratin.png",
-      imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[388px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-1 xl:col-span-1",
-    },
-    {
-      title: "Hair Coloring",
-      description: "Pewarnaan rambut dengan hasil merata & tahan lama",
-      imageSrc: "/services/hair-coloring.png",
-      imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[632px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-2 xl:col-span-2",
-    },
-  ],
-  "Nails": [
-    {
-      title: "Basic",
-      description: "Pewarnaan kuku basic",
-      imageSrc: "/services/nails-basic.png",
-      imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[632px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-2 xl:col-span-2",
-    },
-    {
-      title: "Nail Art",
-      description: "Desain kuku sesuai gaya & preferensi",
-      imageSrc: "/services/nails-nailart.png",
-      imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[632px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-2 xl:col-span-2",
-    }
-  ],
-  "Eyelash": [
-    {
-      title: "Mega Volume",
-      description: "Volume ekstra tebal dan dramatis untuk look yang bold & standout.",
-      imageSrc: "/services/eyelash-megavolume.png",
-      imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[467px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-2 xl:col-span-2",
-    },
-    {
-      title: "Natural",
-      description: "Tampilan ringan & natural, seperti bulu mata asli lebih rapi dan panjang.",
-      imageSrc: "/services/eyelash-natural.png",
-      imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[632px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-2 xl:col-span-2",
-    },
-    {
-      title: "Cat Eye",
-      description: "Efek memanjang di ujung luar, menciptakan tampilan mata lebih tajam & lifted.",
-      imageSrc: "/services/eyelash-cateye.png",
-      imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[618px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-2 xl:col-span-2",
-    },
-    {
-      title: "Russian Eyelash",
-      description: "Teknik volume halus dan fluffy dengan hasil penuh namun tetap elegan.",
-      imageSrc: "/services/eyelash-russian.png",
-      imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[423px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-1 xl:col-span-1",
-    },
-    {
-      title: "Lainnya",
-      description: "Dan perawatan eyelash lainnya",
-      imageSrc: "/services/eyelash-lainnya.png",
-      imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[423px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-1 xl:col-span-1",
-    }
-  ],
-  "Facial": [
-    {
-      title: "Classic Facial",
-      description: "Perawatan dasar untuk membersihkan, menutrisi, dan menyegarkan kulit wajah.",
-      imageSrc: "/services/facial-classic.png",
-      imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[632px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-2 xl:col-span-2",
-    },
-    {
-      title: "Detox",
-      description: "Membantu mengangkat racun dan kotoran, membuat kulit terasa lebih bersih & ringan.",
-      imageSrc: "/services/facial-detox.png",
-      imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[388px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-1 xl:col-span-1",
-    },
-    {
-      title: "Acne Facial",
-      description: "Perawatan khusus untuk kulit berjerawat, membantu menenangkan dan mengurangi breakout.",
-      imageSrc: "/services/facial-acne.png",
-      imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[388px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-1 xl:col-span-1",
-    },
-    {
-      title: "Brightning Facial",
-      description: "Mencerahkan kulit kusam dan mengembalikan tampilan wajah yang lebih glowing.",
-      imageSrc: "/services/facial-brightning.png",
-      imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[388px] xl:aspect-auto scale-y-[-1]",
-      className: "col-span-1 md:col-span-1 xl:col-span-1",
-    },
-    {
-      title: "Whitening Facial",
-      description: "Membantu meratakan warna kulit dan memberikan efek lebih cerah & bersih.",
-      imageSrc: "/services/facial-detox.png",
-      imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[388px] xl:aspect-auto scale-x-[-1]",
-      className: "col-span-1 md:col-span-1 xl:col-span-1",
-    },
-    {
-      title: "Anti Aging Facial",
-      description: "Menyamarkan tanda penuaan, menjaga elastisitas dan kelembutan kulit.",
-      imageSrc: "/services/facial-antiaging.png",
-      imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[632px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-2 xl:col-span-2",
-    }
-  ],
-  "Massage": [
-    {
-      title: "Balinese Massage",
-      description: "Pijatan tradisional dengan teknik lembut hingga medium untuk merilekskan tubuh dan melancarkan sirkulasi.",
-      imageSrc: "/services/massage-balinese.png",
-      imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[632px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-2 xl:col-span-2",
-    },
-    {
-      title: "Lulur",
-      description: "Eksfoliasi tubuh untuk mengangkat sel kulit mati, membuat kulit lebih halus, cerah, dan segar.",
-      imageSrc: "/services/massage-lulur.png",
-      imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[388px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-1 xl:col-span-1",
-    },
-    {
-      title: "Lainnya",
-      description: "Dan perawatan Massage lainnya",
-      imageSrc: "/services/massage-lainnya.png",
-      imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[388px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-1 xl:col-span-1",
-    }
-  ],
-  "Waxing": [
-    {
-      title: "Body Wax",
-      description: "Perawatan pengangkatan bulu menyeluruh untuk kulit halus, bersih, dan tahan lebih lama. Tersedia pilihan area sesuai kebutuhan—tidak harus full body.",
-      imageSrc: "/services/waxing-bodywax.png",
-      imageClassName: "aspect-[4/3] md:aspect-[2/1] xl:h-[784px] xl:aspect-auto",
-      className: "col-span-1 md:col-span-2 xl:col-span-4 w-full xl:max-w-[1062px] mx-auto",
-    }
-  ]
+const LAYOUT_STYLES: Record<string, { className: string; imageClassName: string }> = {
+  featured: {
+    className: "col-span-1 md:col-span-2 xl:col-span-2",
+    imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[632px] xl:aspect-auto"
+  },
+  standard: {
+    className: "col-span-1 md:col-span-1 xl:col-span-1",
+    imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[388px] xl:aspect-auto"
+  },
+  'eyelash-tall-1': {
+    className: "col-span-1 md:col-span-2 xl:col-span-2",
+    imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[467px] xl:aspect-auto"
+  },
+  'eyelash-tall-2': {
+    className: "col-span-1 md:col-span-2 xl:col-span-2",
+    imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[632px] xl:aspect-auto"
+  },
+  'eyelash-tall-3': {
+    className: "col-span-1 md:col-span-2 xl:col-span-2",
+    imageClassName: "aspect-[4/3] md:aspect-[3/2] xl:h-[618px] xl:aspect-auto"
+  },
+  'eyelash-standard': {
+    className: "col-span-1 md:col-span-1 xl:col-span-1",
+    imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[423px] xl:aspect-auto"
+  },
+  'flipped-y': {
+    className: "col-span-1 md:col-span-1 xl:col-span-1",
+    imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[388px] xl:aspect-auto scale-y-[-1]"
+  },
+  'flipped-x': {
+    className: "col-span-1 md:col-span-1 xl:col-span-1",
+    imageClassName: "aspect-[4/3] md:aspect-[4/3] xl:h-[388px] xl:aspect-auto scale-x-[-1]"
+  },
+  'full-width': {
+    className: "col-span-1 md:col-span-2 xl:col-span-4 w-full xl:max-w-[1062px] mx-auto",
+    imageClassName: "aspect-[4/3] md:aspect-[2/1] xl:h-[784px] xl:aspect-auto"
+  }
 };
 
 export default function Services() {
-  const [activeCategory, setActiveCategory] = useState("Hair Care");
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.05 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
+  const [activeCategory, setActiveCategory] = useState(categories[0]);
+  const { ref: sectionRef, isVisible } = useInView(0.05);
 
   const renderContent = () => {
-    const currentServices = servicesByCategory[activeCategory];
+    const currentServices = detailedServices[activeCategory];
 
     if (!currentServices || currentServices.length === 0) {
       return (
@@ -238,19 +69,28 @@ export default function Services() {
 
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-[30px] w-full max-w-[1628px]">
-        {currentServices.map((service, index) => (
-          <div
-            key={service.title}
-            className={cn(
-              "transition-all duration-1000 cubic-bezier(0.16, 1, 0.3, 1)",
-              service.className,
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-            )}
-            style={{ transitionDelay: `${(index + 1) * 100}ms` }}
-          >
-            <ServiceCard {...service} />
-          </div>
-        ))}
+        {currentServices.map((service, index) => {
+          const gridStyles = LAYOUT_STYLES[service.layoutType || "standard"] || LAYOUT_STYLES.standard;
+          return (
+            <div
+              key={service.id}
+              className={cn(
+                "transition-all duration-1000 cubic-bezier(0.16, 1, 0.3, 1)",
+                gridStyles.className,
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+              )}
+              style={{ transitionDelay: `${(index + 1) * 100}ms` }}
+            >
+              <ServiceCard
+                title={service.title}
+                description={service.description}
+                imageSrc={service.images[0]}
+                className={gridStyles.className}
+                imageClassName={gridStyles.imageClassName}
+              />
+            </div>
+          );
+        })}
       </div>
     );
   };

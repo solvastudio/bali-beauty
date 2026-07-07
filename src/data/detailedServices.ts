@@ -7,6 +7,7 @@ export interface DetailedService {
   tags?: string[];
   tagLabel?: string;
   tagGroups?: { label: string; tags: string[] }[]; // Support multiple tag groups like in Hair Coloring
+  layoutType?: 'featured' | 'standard' | 'eyelash-tall-1' | 'eyelash-tall-2' | 'eyelash-tall-3' | 'eyelash-standard' | 'flipped-y' | 'flipped-x' | 'full-width';
 }
 
 export const categorySubheaders: Record<string, string> = {
@@ -26,7 +27,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
       description: "Potongan rambut yang dirancang sesuai bentuk wajah, tekstur rambut, dan gaya personal untuk menghasilkan tampilan yang seimbang, modern, dan mudah diatur.",
       images: ["/services/hair-cut.png"],
       tagLabel: "Jenis Hair Cut:",
-      tags: ["Layer Cut", "Bob Cut", "Wolf Cut", "By Request"]
+      tags: ["Layer Cut", "Bob Cut", "Wolf Cut", "By Request"],
+      layoutType: "featured"
     },
     {
       id: "hair-wash-blow-styling",
@@ -92,7 +94,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
           label: "produk yang digunakan:",
           tags: ["CBD", "Loreal", "Matrix", "Diosys"]
         }
-      ]
+      ],
+      layoutType: "featured"
     }
   ],
   "Nails": [
@@ -105,7 +108,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
         "Kuku bersih & terawat secara higienis",
         "Pilihan warna cat kuku basic terlengkap",
         "Relaksasi jari tangan & kaki"
-      ]
+      ],
+      layoutType: "featured"
     },
     {
       id: "nails-nailart",
@@ -116,7 +120,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
         "Desain kustom unik & artistik",
         "Menggunakan gel polish berkualitas tinggi",
         "Tahan lama hingga berminggu-minggu"
-      ]
+      ],
+      layoutType: "featured"
     }
   ],
   "Eyelash": [
@@ -129,7 +134,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
         "Mata terlihat lebih terbuka & ekspresif",
         "Tebal maksimal namun tetap terasa ringan",
         "Sempurna untuk acara spesial"
-      ]
+      ],
+      layoutType: "eyelash-tall-1"
     },
     {
       id: "eyelash-natural",
@@ -140,7 +146,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
         "Sempurna untuk tampilan sehari-hari",
         "Bulu mata terlihat lebih lentik alami",
         "Pemasangan presisi helai demi helai"
-      ]
+      ],
+      layoutType: "eyelash-tall-2"
     },
     {
       id: "eyelash-cateye",
@@ -151,7 +158,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
         "Mata terlihat lebih panjang & menawan",
         "Efek lifted alami tanpa makeup tebal",
         "Cocok untuk bentuk mata bulat"
-      ]
+      ],
+      layoutType: "eyelash-tall-3"
     },
     {
       id: "eyelash-russian",
@@ -162,7 +170,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
         "Hasil penuh, tebal, dan bervolume",
         "Tekstur super lembut & berdimensi",
         "Ketahanan maksimal dengan perawatan tepat"
-      ]
+      ],
+      layoutType: "eyelash-standard"
     },
     {
       id: "eyelash-lainnya",
@@ -173,7 +182,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
         "Custom design disesuaikan dengan bentuk mata Anda",
         "Bahan perekat medis hypoallergenic aman",
         "Free sisir bulu mata"
-      ]
+      ],
+      layoutType: "eyelash-standard"
     }
   ],
   "Facial": [
@@ -186,7 +196,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
         "Membersihkan pori-pori tersumbat secara mendalam",
         "Melancarkan sirkulasi darah di wajah",
         "Wajah segar, bersih, & ternutrisi"
-      ]
+      ],
+      layoutType: "featured"
     },
     {
       id: "facial-detox",
@@ -219,7 +230,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
         "Menyamarkan noda hitam & hiperpigmentasi",
         "Meningkatkan kecerahan kulit instan",
         "Hasil akhir dewy & glowing sehat"
-      ]
+      ],
+      layoutType: "flipped-y"
     },
     {
       id: "facial-whitening",
@@ -230,7 +242,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
         "Meratakan warna kulit wajah yang belang",
         "Mengurangi pigmentasi melanin kulit",
         "Kulit tampak lebih bersih & putih merona"
-      ]
+      ],
+      layoutType: "flipped-x"
     },
     {
       id: "facial-antiaging",
@@ -241,7 +254,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
         "Menstimulasi produksi kolagen wajah",
         "Menyamarkan garis halus & kerutan",
         "Kulit terasa lebih kencang, kenyal & terhidrasi"
-      ]
+      ],
+      layoutType: "featured"
     }
   ],
   "Massage": [
@@ -254,7 +268,8 @@ export const detailedServices: Record<string, DetailedService[]> = {
         "Meredakan ketegangan otot & pegal linu",
         "Melancarkan aliran darah & metabolisme tubuh",
         "Mengurangi stres & memberikan ketenangan jiwa"
-      ]
+      ],
+      layoutType: "featured"
     },
     {
       id: "massage-lulur",
@@ -290,8 +305,9 @@ export const detailedServices: Record<string, DetailedService[]> = {
         "Bulu baru tumbuh lebih halus dan tipis",
         "Kulit bebas bulu & terhindar dari iritasi pisau cukur"
       ],
-      tagLabel: "Pilihan Area:",
-      tags: ["Underarms", "Legs", "Arms", "Back", "Face", "Bikini Area"]
+      tagLabel: "Jenis & Area:",
+      tags: ["Full Body", "Half/Full Leg", "Half/Full Arm", "Back", "Face", "Underarm", "Brazilian", "Upper Lip", "Chin", "Full Face"],
+      layoutType: "full-width"
     }
   ]
 };

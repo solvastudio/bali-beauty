@@ -79,7 +79,7 @@ export default function ServiceCatalogCard({ service }: ServiceCatalogCardProps)
                         alt="Benefit Icon"
                         className="w-7 h-7 lg:w-[30px] lg:h-[30px] object-contain shrink-0"
                       />
-                      <span className="font-sans font-normal text-base lg:text-[24px] text-[#1a191d] tracking-tight">
+                      <span className="font-sans font-normal text-base lg:text-[24px] text-brand-dark tracking-tight">
                         {benefit}
                       </span>
                     </div>
@@ -101,7 +101,7 @@ export default function ServiceCatalogCard({ service }: ServiceCatalogCardProps)
                 {service.tags.map((tag) => (
                   <div
                     key={tag}
-                    className="border border-[#b584ae] rounded-full px-5 py-2 lg:px-[36px] lg:py-[12px] font-sans font-normal text-sm lg:text-[20px] text-[#1a191d] tracking-tight whitespace-nowrap"
+                    className="border border-[#b584ae] rounded-full px-5 py-2 lg:px-[36px] lg:py-[12px] font-sans font-normal text-sm lg:text-[20px] text-brand-dark tracking-tight whitespace-nowrap"
                   >
                     {tag}
                   </div>
@@ -122,7 +122,7 @@ export default function ServiceCatalogCard({ service }: ServiceCatalogCardProps)
                     {group.tags.map((tag) => (
                       <div
                         key={tag}
-                        className="border border-[#b584ae] rounded-full px-5 py-2 lg:px-[36px] lg:py-[12px] font-sans font-normal text-sm lg:text-[20px] text-[#1a191d] tracking-tight whitespace-nowrap"
+                        className="border border-[#b584ae] rounded-full px-5 py-2 lg:px-[36px] lg:py-[12px] font-sans font-normal text-sm lg:text-[20px] text-brand-dark tracking-tight whitespace-nowrap"
                       >
                         {tag}
                       </div>

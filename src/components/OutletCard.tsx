@@ -73,6 +73,7 @@ export default function OutletCard({
             phone={waPhone}
             message={waMessage}
             theme="dark"
+            directWA={true}
             className="w-full min-h-[52px] lg:min-h-[60px] h-auto py-2 text-sm lg:text-[16px] whitespace-normal text-center leading-tight"
             wrapperClassName="w-full"
           />
