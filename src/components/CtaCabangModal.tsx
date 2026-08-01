@@ -10,8 +10,9 @@ const branchesData = [
     address: "Pasar Ijogading, Negara",
     hours: "08.00 – 20.00",
     image: "/outlet-placeholder.png",
-    waPhone: "6281234567890",
+    waPhone: "6285737489400",
     waMessage: "Halo Bali Beauty Cabang Ijogading, saya ingin memesan layanan hair treatment.",
+    mapLink: "https://share.google/f4wYgwvnK8LsgD2No",
   },
   {
     id: "yehmbang",
@@ -19,8 +20,9 @@ const branchesData = [
     address: "Jalan Raya Denpasar-Gilimanuk, Yehmbang",
     hours: "08.00 – 20.00",
     image: "/outlet-placeholder.png",
-    waPhone: "6281234567890",
+    waPhone: "6285737489400",
     waMessage: "Halo Bali Beauty Cabang Yehmbang, saya ingin memesan layanan hair treatment.",
+    mapLink: "https://share.google/tsKNQmC11McePrA2U",
   },
   {
     id: "mambal",
@@ -28,8 +30,9 @@ const branchesData = [
     address: "Jalan Raya Mambal, Abiansemal, Badung",
     hours: "08.00 – 20.00",
     image: "/outlet-placeholder.png",
-    waPhone: "6281234567890",
+    waPhone: "6281239310173",
     waMessage: "Halo Bali Beauty Cabang Mambal, saya ingin memesan layanan hair treatment.",
+    mapLink: "https://share.google/kUKLK8GRKOiTK8nbQ",
   },
 ];
 
@@ -93,12 +96,17 @@ export default function CtaCabangModal() {
                 </h3>
                 
                 {/* Location */}
-                <div className="flex gap-[9px] items-start text-[#fef8fc]">
-                  <MapPin className="size-5 shrink-0" />
+                <a
+                  href={branch.mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex gap-[9px] items-start text-[#fef8fc] hover:underline cursor-pointer group/loc"
+                >
+                  <MapPin className="size-5 shrink-0 transition-transform group-hover/loc:scale-110" />
                   <p className="font-sans font-medium text-sm lg:text-[20px] leading-normal tracking-tight m-0 text-left">
                     {branch.address}
                   </p>
-                </div>
+                </a>
                 
                 {/* Working Hours */}
                 <div className="flex gap-[9px] items-center text-[#fef8fc]">

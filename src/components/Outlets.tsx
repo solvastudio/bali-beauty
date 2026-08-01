@@ -7,11 +7,10 @@ const outletData = [
     imageSrc: "/outlet-placeholder.png",
     address: "Jalan Raya Mambal, Abiansemal, Badung",
     hours: "08.00 – 20.00",
-    waPhone: "6281234567890",
+    waPhone: "6281239310173",
     waMessage:
       "Halo Bali Beauty Cabang Mambal, saya ingin memesan layanan hair treatment.",
-    mapLink:
-      "https://maps.google.com/?q=Bali+Beauty+Cabang+Mambal+Abiansemal+Badung",
+    mapLink: "https://share.google/kUKLK8GRKOiTK8nbQ",
     className: "lg:mt-0",
   },
   {
@@ -19,11 +18,10 @@ const outletData = [
     imageSrc: "/outlet-placeholder.png",
     address: "Jalan Raya Denpasar-Gilimanuk, Yehmbang",
     hours: "08.00 – 20.00",
-    waPhone: "6281234567890",
+    waPhone: "6285737489400",
     waMessage:
       "Halo Bali Beauty Cabang Yehmbang, saya ingin memesan layanan hair treatment.",
-    mapLink:
-      "https://maps.google.com/?q=Bali+Beauty+Cabang+Yehmbang+Denpasar-Gilimanuk",
+    mapLink: "https://share.google/tsKNQmC11McePrA2U",
     className: "xl:mt-[184px]",
   },
   {
@@ -31,11 +29,10 @@ const outletData = [
     imageSrc: "/outlet-placeholder.png",
     address: "Pasar Ijogading, Negara",
     hours: "08.00 – 20.00",
-    waPhone: "6281234567890",
+    waPhone: "6285737489400",
     waMessage:
       "Halo Bali Beauty Cabang Ijogading, saya ingin memesan layanan hair treatment.",
-    mapLink:
-      "https://maps.google.com/?q=Bali+Beauty+Cabang+Ijogading+Pasar+Ijogading+Negara",
+    mapLink: "https://share.google/f4wYgwvnK8LsgD2No",
     className: "lg:mt-0",
   },
 ];

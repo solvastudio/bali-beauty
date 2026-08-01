@@ -1,7 +1,8 @@
-buat file issue.md berdasarkan plan berikut:
-designnya saya buat untuk layar dekstop tapi saya ingin menggunakan method 'mobile design first' untuk implementasi.
-jangan lupa implementasi best practices, reusable komponen, mudah di maintain.
-buatkan agar bagus di buka mobile, tab, dekstop.
+kamu sebagai senior frontend developer buat file md berdasarkan plan berikut:
+
+convert design figma menjadi website full functional dan responsive, buat dengan prinsip mobile design first,
+implementasikan best practices, reusable komponen, mudah di maintain, no smell code, DRY. design yang saya kirimkan adalah design yang berbasis untuk layar gede
+, kamu jangan asal-asalan untuk implementasi designnya di layar gede.
 
 berikut juga ada beberapa rules:
 ## Figma MCP Integration Rules
@@ -24,7 +25,9 @@ These rules define how to translate Figma inputs into code for this project and 
 - Strive for 1:1 visual parity with the Figma design. When conflicts arise, prefer design‑system tokens and adjust spacing or sizes minimally to match visuals.
 - Validate the final UI against the Figma screenshot for both look and behavior.
 
-link: https://www.figma.com/design/9az13AlJKd4tqV7AyWGOr5/Bali-Beauty?node-id=12-1020&m=dev
+link design: https://www.figma.com/design/I4I98jEJuKrW0kCuDXD8Tk/PORTOFOLIO-FINALLLLLLL?node-id=168-1086&m=dev
 
-buatkan langkah-langkah yang detail dan sangat jelas karena akan di implementasi oleh junior developer atau model AI yang murah (TOLONG INGAT INI!)
+setiap klik button book via whatsapp, website akan munculkan pop up
+
+buat langkah-langkah yang sangat detail, sangat jelas dan sangat mudah dipahami karena akan di implementasi oleh junior developer atau model AI yang murah.
 

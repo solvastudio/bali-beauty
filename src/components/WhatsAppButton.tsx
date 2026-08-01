@@ -14,7 +14,7 @@ interface WhatsAppButtonProps {
 
 export default function WhatsAppButton({
   className,
-  phone = "6281234567890",
+  phone = "6281239310173",
   message = "Hello Bali Beauty, I would like to book an appointment.",
   arrowClassName,
   wrapperClassName,
